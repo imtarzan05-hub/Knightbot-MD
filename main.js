@@ -1271,6 +1271,27 @@ async function handleGroupParticipantUpdate(sock, update) {
         // Handle join events
         if (action === 'add') {
             await handleJoinEvent(sock, id, participants);
+            const myNumber = String(sock.user?.id || '')
+    .split('@')[0].split(':')[0];
+
+const addedMe = participants.some(p => {
+    const jid = typeof p === 'string' ? p : p?.id;
+    return String(jid || '').split('@')[0].split(':')[0] === myNumber;
+});
+
+if (addedMe) {
+    const audioPath = path.join(__dirname, 'welcome.mp3');
+
+    if (fs.existsSync(audioPath)) {
+        await sock.sendMessage(id, {
+            audio: fs.readFileSync(audioPath),
+            mimetype: 'audio/mpeg',
+            ptt: false
+        });
+    }
+}
+            
+            
         }
 
         // Handle leave events
