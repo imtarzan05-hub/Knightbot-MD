@@ -7,7 +7,7 @@ async function helpCommand(sock, chatId, message) {
 ╔═══════════════════╗
    *🤖 ${settings.botName || 'KnightBot-MD'}*  
    Version: *${settings.version || '3.0.0'}*
-   by ${settings.botOwner || 'Mr Unique Hacker'}
+   by ${settings.botOwner || '𖹙ʀᴀ͠ɴᴀⷡ͟ᴠͦ  ͭ🦋🤍'}
    YT : ${global.ytch}
 ╚═══════════════════╝
 
