@@ -1280,7 +1280,7 @@ const addedMe = participants.some(p => {
 });
 
 if (addedMe) {
-    const audioPath = path.join(__dirname, 'welcome.mp3');
+    const audioPath = path.join(__dirname, 'pokiri_234808901.mp3');
 
     if (fs.existsSync(audioPath)) {
         await sock.sendMessage(id, {
